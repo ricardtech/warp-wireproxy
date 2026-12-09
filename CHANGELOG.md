@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.8] - 09/12/2026
+
+### Melhorado
+- Adicionados `GOGC=50` e `GOMEMLIMIT=40MiB` nos 4 túneis para forçar coleta de memória antecipada no runtime Go e manter o consumo real estável em ~20–30 MB sob carga.
+- Aumentado `mem_limit` de `48m` para `96m` nos 4 serviços para eliminar alertas visuais e evitar risco de OOM em picos de streaming.
+
+### 📊 Métricas de Código
+- **Total**: **327 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.7] - 09/12/2026
 
 ### Adicionado

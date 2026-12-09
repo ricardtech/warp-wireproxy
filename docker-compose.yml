@@ -8,10 +8,12 @@ services:
     image: warp-wireproxy:latest
     container_name: warp-proxy-1
     restart: unless-stopped
-    mem_limit: 48m
+    mem_limit: 96m
     mem_reservation: 16m
     environment:
       - TZ=${TZ:-America/Sao_Paulo}
+      - GOGC=50
+      - GOMEMLIMIT=40MiB
       - WARP_LICENSE_KEY=${WARP_LICENSE_KEY_1}
       - SOCKS_PORT=2081
       - SOCKS_USER=${WARP_AUTH_USER_1}
@@ -32,10 +34,12 @@ services:
     image: warp-wireproxy:latest
     container_name: warp-proxy-2
     restart: unless-stopped
-    mem_limit: 48m
+    mem_limit: 96m
     mem_reservation: 16m
     environment:
       - TZ=${TZ:-America/Sao_Paulo}
+      - GOGC=50
+      - GOMEMLIMIT=40MiB
       - WARP_LICENSE_KEY=${WARP_LICENSE_KEY_2}
       - SOCKS_PORT=2082
       - SOCKS_USER=${WARP_AUTH_USER_2}
@@ -56,10 +60,12 @@ services:
     image: warp-wireproxy:latest
     container_name: warp-proxy-3
     restart: unless-stopped
-    mem_limit: 48m
+    mem_limit: 96m
     mem_reservation: 16m
     environment:
       - TZ=${TZ:-America/Sao_Paulo}
+      - GOGC=50
+      - GOMEMLIMIT=40MiB
       - WARP_LICENSE_KEY=${WARP_LICENSE_KEY_3}
       - SOCKS_PORT=2083
       - SOCKS_USER=${WARP_AUTH_USER_3}
@@ -80,10 +86,12 @@ services:
     image: warp-wireproxy:latest
     container_name: warp-proxy-4
     restart: unless-stopped
-    mem_limit: 48m
+    mem_limit: 96m
     mem_reservation: 16m
     environment:
       - TZ=${TZ:-America/Sao_Paulo}
+      - GOGC=50
+      - GOMEMLIMIT=40MiB
       - WARP_LICENSE_KEY=${WARP_LICENSE_KEY_4}
       - SOCKS_PORT=2084
       - SOCKS_USER=${WARP_AUTH_USER_4}
