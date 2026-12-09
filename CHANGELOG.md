@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.5] - 09/12/2026
+
+### Adicionado
+- Auto-probe inteligente de endpoints Cloudflare WARP no `entrypoint.sh`: antes de iniciar o `wireproxy`, valida via `cdn-cgi/trace` qual IP/porta (`2408`/`500`) completa handshake real pelo SOCKS5, evitando túneis presos em timeout.
+
+### 📊 Métricas de Código
+- **Total**: **253 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.4] - 09/12/2026
 
 ### Corrigido
