@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.6] - 09/12/2026
+
+### Adicionado
+- Listas disjuntas de IPs dos blocos oficiais Cloudflare WARP (`162.159.195.0/24`, `162.159.192.0/24`, `162.159.193.0/24`) por túnel (`WARP_ENDPOINTS`) para evitar colisão entre containers.
+- Auto-reparo de dispositivo no `entrypoint.sh`: re-registra automaticamente um novo dispositivo na Cloudflare caso o `account.json` antigo falhe em todos os endpoints.
+
+### 📊 Métricas de Código
+- **Total**: **295 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.5] - 09/12/2026
 
 ### Adicionado
