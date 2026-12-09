@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.7] - 09/12/2026
+
+### Adicionado
+- Watchdog 24/7 no `entrypoint.sh`: verifica conectividade real pelo túnel WARP a cada 60s e, após 2 falhas consecutivas, força re-seleção automática de endpoint via restart.
+- Priorizada a porta oficial `2408` (`162.159.195.11..14:2408`) antes do fallback na porta `500`.
+
+### 📊 Métricas de Código
+- **Total**: **319 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.6] - 09/12/2026
 
 ### Adicionado

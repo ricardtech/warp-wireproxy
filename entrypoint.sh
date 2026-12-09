@@ -17,7 +17,7 @@ API_BASE="https://api.cloudflareclient.com/v0a2158"
 UA="okhttp/3.12.1"
 
 calc_hash() {
-    printf 'probe-v2|%s|%s|%s|%s|%s|%s' "$WARP_LICENSE_KEY" "$SOCKS_PORT" "$SOCKS_USER" "$SOCKS_PASS" "$WARP_ENDPOINT" "$WARP_ENDPOINTS" | sha256sum | awk '{print $1}'
+    printf 'probe-v3|%s|%s|%s|%s|%s|%s' "$WARP_LICENSE_KEY" "$SOCKS_PORT" "$SOCKS_USER" "$SOCKS_PASS" "$WARP_ENDPOINT" "$WARP_ENDPOINTS" | sha256sum | awk '{print $1}'
 }
 
 register_device() {
@@ -188,4 +188,32 @@ else
     echo "[warp-wireproxy] Reutilizando configuração existente em $CONF_FILE (porta :$SOCKS_PORT)."
 fi
 
-exec /usr/local/bin/wireproxy -c "$CONF_FILE"
+/usr/local/bin/wireproxy -c "$CONF_FILE" &
+WP_PID=$!
+
+# Watchdog 24/7: valida conectividade real pelo túnel a cada 60s
+(
+    auth_arg=""
+    if [ -n "$SOCKS_USER" ] && [ -n "$SOCKS_PASS" ]; then
+        auth_arg="${SOCKS_USER}:${SOCKS_PASS}@"
+    fi
+    fails=0
+    sleep 30
+    while kill -0 "$WP_PID" 2>/dev/null; do
+        if curl -fsS --max-time 6 --socks5-hostname "${auth_arg}127.0.0.1:${SOCKS_PORT}" https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null | grep -q "warp="; then
+            fails=0
+        else
+            fails=$((fails + 1))
+            echo "[warp-wireproxy] Watchdog: falha $fails/2 no túnel :$SOCKS_PORT"
+            if [ "$fails" -ge 2 ]; then
+                echo "[warp-wireproxy] Watchdog: túnel degradado, forçando re-seleção de endpoint..."
+                rm -f "$LICENSE_HASH_FILE"
+                kill "$WP_PID" 2>/dev/null || true
+                exit 1
+            fi
+        fi
+        sleep 60
+    done
+) &
+
+wait "$WP_PID"
