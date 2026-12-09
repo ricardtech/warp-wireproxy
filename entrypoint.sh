@@ -47,12 +47,15 @@ if [ ! -f "$CONF_FILE" ] || [ "$CURRENT_HASH" != "$PREV_HASH" ]; then
 
     if [ -n "$WARP_LICENSE_KEY" ]; then
         echo "[warp-wireproxy] Vinculando WARP_LICENSE_KEY ao dispositivo $DEVICE_ID..."
-        if ! curl -fsSL -X PUT "$API_BASE/reg/$DEVICE_ID/account" \
+        LIC_RESP="$(curl -sS -w "\n%{http_code}" -X PUT "$API_BASE/reg/$DEVICE_ID/account" \
             -H "Authorization: Bearer $TOKEN" \
             -H "Content-Type: application/json" \
             -H "User-Agent: $UA" \
-            -d "{\"license\":\"$WARP_LICENSE_KEY\"}" >/dev/null 2>&1; then
-            echo "[warp-wireproxy] Aviso: falha ao aplicar licença (mantendo configuração atual)."
+            -d "{\"license\":\"$WARP_LICENSE_KEY\"}" || true)"
+        LIC_CODE="$(printf '%s' "$LIC_RESP" | tail -n1)"
+        LIC_BODY="$(printf '%s' "$LIC_RESP" | sed '$d')"
+        if [ "$LIC_CODE" != "200" ]; then
+            echo "[warp-wireproxy] Aviso: licença retornou HTTP $LIC_CODE ($LIC_BODY) - mantendo conta atual."
         else
             UPDATED="$(curl -fsSL -H "Authorization: Bearer $TOKEN" -H "User-Agent: $UA" "$API_BASE/reg/$DEVICE_ID" || true)"
             if [ -n "$UPDATED" ]; then

@@ -22,7 +22,9 @@ services:
     volumes:
       - warp-wireproxy-data-2:/data
     networks:
-      - dokploy-network
+      dokploy-network:
+        aliases:
+          - warp-auth-2
 
   warp-proxy-4:
     build: .
@@ -43,7 +45,9 @@ services:
     volumes:
       - warp-wireproxy-data-4:/data
     networks:
-      - dokploy-network
+      dokploy-network:
+        aliases:
+          - warp-auth-4
 
   # ==========================================
   # PROXIES OPCIONAIS (DESCOMENTE SE PRECISAR)

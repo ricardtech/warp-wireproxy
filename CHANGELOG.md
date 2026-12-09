@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] - 09/12/2026
+
+### Adicionado
+- Aliases de rede `warp-auth-2` e `warp-auth-4` no `docker-compose.yml` para compatibilidade imediata com o `CDN Proxy`.
+- Log detalhado do código HTTP/mensagem da API Cloudflare ao vincular `WARP_LICENSE_KEY` no `entrypoint.sh`.
+
+### 📊 Métricas de Código
+- **Total**: **176 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.0] - 09/12/2026
 
 ### Adicionado
