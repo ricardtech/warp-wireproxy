@@ -16,7 +16,7 @@ services:
       - SOCKS_PORT=2081
       - SOCKS_USER=${WARP_AUTH_USER_1}
       - SOCKS_PASS=${WARP_AUTH_PASS_1}
-      - WARP_ENDPOINT=${WARP_ENDPOINT_1:-162.159.192.1:2408}
+      - WARP_ENDPOINT=${WARP_ENDPOINT_1:-162.159.195.1:500}
     ports:
       - "2081:2081"
     volumes:
@@ -39,7 +39,7 @@ services:
       - SOCKS_PORT=2082
       - SOCKS_USER=${WARP_AUTH_USER_2}
       - SOCKS_PASS=${WARP_AUTH_PASS_2}
-      - WARP_ENDPOINT=${WARP_ENDPOINT_2:-162.159.192.10:2408}
+      - WARP_ENDPOINT=${WARP_ENDPOINT_2:-162.159.195.2:500}
     ports:
       - "2082:2082"
     volumes:
@@ -62,7 +62,7 @@ services:
       - SOCKS_PORT=2083
       - SOCKS_USER=${WARP_AUTH_USER_3}
       - SOCKS_PASS=${WARP_AUTH_PASS_3}
-      - WARP_ENDPOINT=${WARP_ENDPOINT_3:-162.159.193.10:4500}
+      - WARP_ENDPOINT=${WARP_ENDPOINT_3:-162.159.195.3:500}
     ports:
       - "2083:2083"
     volumes:

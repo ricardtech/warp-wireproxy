@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.3] - 09/12/2026
+
+### Corrigido
+- Ajustados os endpoints dos túneis 1, 2 e 3 para o bloco `162.159.195.x:500` (`162.159.195.1:500`, `162.159.195.2:500`, `162.159.195.3:500`, `162.159.195.10:500`), que responde com ~1 ms no `SRV01BR`.
+
+### 📊 Métricas de Código
+- **Total**: **206 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.2] - 09/12/2026
 
 ### Alterado
