@@ -1,0 +1,16 @@
+# Changelog
+
+Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
+
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
+e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [1.0.0] - 09/12/2026
+
+### Adicionado
+- `Dockerfile` multi-stage em `golang:1.23-alpine` + `alpine:3.21` com `wireproxy v1.0.9` e usuário não-root `warp`.
+- `entrypoint.sh` com registro automático na API Cloudflare WARP, aplicação de `WARP_LICENSE_KEY`, persistência em `/data` e autenticação SOCKS5 nativa.
+- `docker-compose.yml` compatível com Dokploy e `.env.example` sem segredos embutidos.
+
+### 📊 Métricas de Código
+- **Total**: **170 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
