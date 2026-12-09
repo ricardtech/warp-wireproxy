@@ -62,7 +62,7 @@ services:
       - SOCKS_PORT=2083
       - SOCKS_USER=${WARP_AUTH_USER_3}
       - SOCKS_PASS=${WARP_AUTH_PASS_3}
-      - WARP_ENDPOINT=${WARP_ENDPOINT_3:-162.159.195.3:500}
+      - WARP_ENDPOINT=${WARP_ENDPOINT_3:-162.159.195.4:500}
     ports:
       - "2083:2083"
     volumes:
