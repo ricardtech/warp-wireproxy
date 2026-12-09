@@ -16,7 +16,7 @@ API_BASE="https://api.cloudflareclient.com/v0a2158"
 UA="okhttp/3.12.1"
 
 calc_hash() {
-    printf '%s|%s|%s|%s' "$WARP_LICENSE_KEY" "$SOCKS_PORT" "$SOCKS_USER" "$SOCKS_PASS" | sha256sum | awk '{print $1}'
+    printf '%s|%s|%s|%s|%s' "$WARP_LICENSE_KEY" "$SOCKS_PORT" "$SOCKS_USER" "$SOCKS_PASS" "$WARP_ENDPOINT" | sha256sum | awk '{print $1}'
 }
 
 CURRENT_HASH="$(calc_hash)"
@@ -66,7 +66,7 @@ if [ ! -f "$CONF_FILE" ] || [ "$CURRENT_HASH" != "$PREV_HASH" ]; then
 
     PEER_PUB="$(jq -r '.config.peers[0].public_key' "$META_FILE")"
     API_ENDPOINT_V4="$(jq -r '.config.peers[0].endpoint.v4 // empty' "$META_FILE" | sed 's/:0$/:2408/')"
-    EFFECTIVE_ENDPOINT="${WARP_ENDPOINT_OVERRIDE:-${API_ENDPOINT_V4:-$WARP_ENDPOINT}}"
+    EFFECTIVE_ENDPOINT="${WARP_ENDPOINT:-$API_ENDPOINT_V4}"
     ADDR_V4="$(jq -r '.config.interface.addresses.v4' "$META_FILE")"
     ADDR_V6="$(jq -r '.config.interface.addresses.v6' "$META_FILE")"
     ACC_TYPE="$(jq -r '.account.account_type // "free"' "$META_FILE")"

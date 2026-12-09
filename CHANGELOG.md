@@ -5,6 +5,16 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.2] - 09/12/2026
+
+### Alterado
+- Ativados todos os 4 túneis (`warp-proxy-1` a `warp-proxy-4`) com aliases `warp-auth-1` a `warp-auth-4` para load balance completo no `CDN Proxy`.
+- Atribuídos endpoints/portas Cloudflare distintos por túnel (`162.159.192.1:2408`, `162.159.192.10:2408`, `162.159.193.10:4500`, `162.159.195.10:500`) para evitar colisão de handshake na mesma VPS.
+- Incluído `WARP_ENDPOINT` no hash de configuração do `entrypoint.sh` para regenerar o `wireproxy.conf` automaticamente ao mudar endpoint.
+
+### 📊 Métricas de Código
+- **Total**: **206 linhas** de código em **4 arquivos-fonte** (`1` `.sh` · `1` `Dockerfile` · `1` `.yml` · `1` `.md`).
+
 ## [1.0.1] - 09/12/2026
 
 ### Adicionado
